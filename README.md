@@ -75,7 +75,9 @@ Cada linha é uma linha do triângulo de Entringer, e a força bruta bate com el
 
 ## O que as medidas me corrigiram
 
-Eu ia tabelar o erro da fórmula de André até n = 30. A coluna "erro × 3^(n+1)" chega a −0,999991 em n = 20, e então desanda: 0,999970 em 21, −1,0001 em 22, −2,19 em 30. Não é a fórmula, é o `double`: (2/π)^(n+1) acumula um erro de arredondamento do tamanho do próprio erro que estou medindo. A tabela para em 20, e um teste confere que de 21 em diante a conta não serve.
+Eu ia tabelar o erro da fórmula de André até n = 30. A coluna "erro × 3^(n+1)" chega a −0,999991 em n = 20, e então desanda: 0,999970 em 21, −1,0001 em 22, −2,19 em 30. Não é a fórmula, é o `double`: (2/π)^(n+1) acumula um erro de arredondamento do tamanho do próprio erro que estou medindo. A tabela para em 20.
+
+E errei de novo no teste que devia registrar isso: prendi o −2,194417 de n = 30. O CI rodou em Node 20 e 22 e deu −2,125841, porque o ruído do arredondamento muda com a versão do Node. O teste agora confere só que em n = 30 a conta já se afastou de ±1 por mais da metade, sem prender o número.
 
 ---
 

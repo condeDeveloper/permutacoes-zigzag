@@ -10,10 +10,12 @@ test('o erro da formula vezes 3^(n+1) vai a +-1 ate n = 20', () => {
   for (const l of a) assert.equal(Math.sign(l.vezes3), l.n % 2 ? 1 : -1)
 })
 
-test('o double nao aguenta a conta depois de n = 20', () => {
+test('o double nao aguenta a conta depois de n = 20 (e o ruido muda com a versao do Node)', () => {
   const a = assintotica(30)
-  assert.equal(a[20].vezes3.toFixed(6), '0.999970')
-  assert.equal(a[29].vezes3.toFixed(6), '-2.194417')
+  // em n = 20 a conta ainda fica a 1e-5 de -1; em n = 30 o arredondamento ja passou da metade do valor.
+  // O numero exato em n = 30 nao e preso: o Node 20 e o 22 dao -2,1258, o 24 da -2,1944.
+  assert.ok(Math.abs(Math.abs(a[19].vezes3) - 1) < 1e-5)
+  assert.ok(Math.abs(Math.abs(a[29].vezes3) - 1) > 0.5)
 })
 
 test('a fracao de alternantes em 10 elementos e 1,39%', () => {
