@@ -1,0 +1,17 @@
+{
+  "name": "permutacoes-zigzag",
+  "version": "1.0.0",
+  "description": "Permutacoes alternantes por tres caminhos que nao se falam ate n = 1000: a formula de Andre errando exatamente 3^-(n+1), e a potencia de 2 dos tangentes igual a 2m - 2 - v2(m) ate m = 250",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test testes/*.test.js",
+    "medir": "node ferramentas/medidor.js"
+  },
+  "license": "MIT",
+  "private": false
+}
